@@ -35,7 +35,9 @@ jobs:
       - name: Build desktop host (tauri exe)
         shell: pwsh
         working-directory: src/tauri
-        run: cargo build --release
+        # custom-protocol embeds frontend/dist and switches Tauri out of dev mode;
+        # without it the exe points at http://localhost:1420 and shows a blank window.
+        run: cargo build --release --features tauri/custom-protocol
 
       - name: Build C++ components (best effort)
         shell: pwsh
